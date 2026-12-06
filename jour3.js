@@ -38,9 +38,9 @@ console.log(notes.includes(8));   // true
 console.log(notes.includes(20));  // false
 
 // 6. reduce : tout réduire à une valeur (ici la somme)
-const total = notes.reduce((somme, n) => somme + n, 0);
-console.log(total);                       // 86
-console.log((total / notes.length).toFixed(1));  // moyenne : 12.3
+const totale = notes.reduce((somme, n) => somme + n, 0);
+console.log(totale);                       // 86
+console.log((totale / notes.length).toFixed(1));  // moyenne : 12.3
 
 // 7. Chaîner les méthodes
 const moyenneDesReussites =
@@ -208,8 +208,18 @@ let noteSuperieurELeve = eleves.filter((eleve) => eleve.note >= 10 )
 console.log(noteSuperieurELeve);
 const objetChercher = eleves.find((eleve) => eleve.nom === "Lala");
 console.log(objetChercher);
-const moyenneClasse = eleves.reduce((somme , eleve) => (somme + eleve.note , 0) / eleves.length )
+const total = eleves.reduce((somme, eleve) => somme + eleve.note, 0);
+const moyenneClasse = total / eleves.length;
 console.log(moyenneClasse);
-const nouveauProprieteEleve = eleves.map((eleve ) => ({...eleve , reussi : eleves.note >= 10}))
+const nouveauProprieteEleve = eleves.map((eleve)=> ({...eleve , reussi : eleve.note >= 10}))
 console.log(nouveauProprieteEleve);
+
+const classements = [...eleves.sort((b, a) => b.note - a.note)]
+console.log(classements);
+
+for ( const eleve of classements){
+  console.log(`${eleve.nom } : ${eleve.note}`);
+  
+}
+
 
